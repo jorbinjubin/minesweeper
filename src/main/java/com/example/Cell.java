@@ -4,13 +4,13 @@ public class Cell {
     public int numAdjacent;
     public boolean isFlag;
     public boolean isMine;
-    public boolean isUncovered;
+    public boolean uncovered;
 
     public Cell(boolean isBomb) {
         this.isMine = isBomb;
         numAdjacent = 0;
         isFlag = false;
-        isUncovered = false;
+        uncovered = false;
     }
 
     public int getCount() {
@@ -22,11 +22,11 @@ public class Cell {
     }
 
     public void uncover() {
-        isUncovered = true;
+        uncovered = true;
     }
 
-    public boolean getIsUncovered() {
-        return isUncovered;
+    public boolean isUncovered() {
+        return uncovered;
     }
 
     public boolean isMine() {
@@ -37,8 +37,9 @@ public class Cell {
         isMine = true;
     }
 
-    public boolean flag() {
+    public void flag() {
         isFlag = !isFlag;
-        return isFlag;
     }
+
+
 }
